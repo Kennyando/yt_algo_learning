@@ -1,8 +1,9 @@
-google-api-python-client
-google-auth-oauthlib
-google-auth-httplib2
-google-api-python-client pandas
-pandas
-numpy
-matplotlib
-seaborn
+# dashboard
+dash>=4.4
+plotly>=6.9
+pandas>=3.0
+numpy>=2.5
+
+# fetching from the YouTube Data API
+google-api-python-client>=2.198
+python-dotenv>=1.2
