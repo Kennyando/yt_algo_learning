@@ -1,5 +1,6 @@
 from functools import lru_cache
 from pathlib import Path
+from clean_data import split_types
 
 import pandas as pd
 import sqlite3
@@ -42,23 +43,33 @@ def load_data(handle = "@ludwig"):
         df["upload_date"] = df["upload_time"].dt.date
         df["upload_month"] = pd.to_datetime(df["upload_month"])
         df["is_short"] = df["is_short"].astype(bool)
+        df["is_vod"] = df["is_vod"].astype(bool)
+
+    return split_types(df)
 
 
-    return df
-
-
-@lru_cache(maxsize=1)
+@lru_cache(maxsize=8)
 def load_channel_stats(handle = "@ludwig"):
     """
-    loads the general channel stats, total subs, views and upload counter
+    loads the general channel stats, total subs, views and upload counter from channels table
     """
-    return pd.read_pickle(DATA_DIR / "ludwig_channel_stats.pkl")
+    with sqlite3.connect(DB) as con:
+        #use triple "" to do multi line queries
+        df = pd.read_sql("""SELECT * FROM channels WHERE handle = ?""", con = con, params = (handle,))
+        stats = df.iloc[0].to_dict() #only one row in the df after filtering to that channel
+        if pd.isna(stats["subscriber_count"]):
+            stats["subscriber_count"] = None
+
+    return stats
 
 
-@lru_cache(maxsize=1)
+@lru_cache(maxsize=8)
 def data_as_of(handle = "@ludwig"):
     """
-    when the data was last pulled from the API (pickle's modified time).
+    when the data was last pulled from the API (from when fetch_all was used).
     used to hide the current, still-incomplete month from the monthly charts
     """
-    return pd.Timestamp((DATA_DIR / "ludwig_data.pkl").stat().st_mtime, unit="s", tz="UTC")
+    with sqlite3.connect(DB) as con:
+        df = pd.read_sql("""SELECT * FROM channels WHERE handle = ?""", con = con, params = (handle,))
+
+    return pd.to_datetime(df.iloc[0]["fetched_at"], utc = True) #we use pd datetime in the app.py
