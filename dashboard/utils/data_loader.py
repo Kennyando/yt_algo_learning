@@ -28,7 +28,7 @@ def save(stats, df):
 
 
 @lru_cache(maxsize=8)
-def load_data(handle = "@ludwig"):
+def load_data(handle):
     """
     rebuilds the data from the sql table and reimplements the date time impacted cols
     """
@@ -49,7 +49,7 @@ def load_data(handle = "@ludwig"):
 
 
 @lru_cache(maxsize=8)
-def load_channel_stats(handle = "@ludwig"):
+def load_channel_stats(handle):
     """
     loads the general channel stats, total subs, views and upload counter from channels table
     """
@@ -64,7 +64,7 @@ def load_channel_stats(handle = "@ludwig"):
 
 
 @lru_cache(maxsize=8)
-def data_as_of(handle = "@ludwig"):
+def data_as_of(handle):
     """
     when the data was last pulled from the API (from when fetch_all was used).
     used to hide the current, still-incomplete month from the monthly charts
@@ -73,3 +73,14 @@ def data_as_of(handle = "@ludwig"):
         df = pd.read_sql("""SELECT * FROM channels WHERE handle = ?""", con = con, params = (handle,))
 
     return pd.to_datetime(df.iloc[0]["fetched_at"], utc = True) #we use pd datetime in the app.py
+
+def list_channels():
+    """function that lists what channels we have in the db, so misqueries do not occur"""
+    with sqlite3.connect(DB) as con:
+        cursor = con.execute("SELECT handle, channel_title FROM channels ORDER BY channel_title")
+        rows = cursor.fetchall()
+
+    return [{"label": title, "value": handle} for handle,title in rows]
+
+    #need a list of dictionaries for python dash
+

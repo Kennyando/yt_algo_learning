@@ -15,8 +15,6 @@ from theme import (
 # register page
 dash.register_page(__name__, path="/misc", name="Miscellaneous Stats")
 
-all_dfs = load_data()
-
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 HOUR_BLOCKS = [f"{h:02d}:00" for h in range(0, 24, 3)]  # 3-hour bins, UTC
 GAP_CAP = 21  # days; anything longer is lumped into the last bar
@@ -80,10 +78,12 @@ def _trend_lines(fig, df, x, y):
     Output("misc_views_likes_scatter", "figure"),
     Output("misc_views_duration_scatter", "figure"),
     Output("misc_upload_gap_hist", "figure"),
+    Input("channel", "value"),
     Input("misc_content_type_filter", "value"),
     Input("misc_time_period_filter", "value"),
 )
-def update_misc_graphs(selected_types, time_period):
+def update_misc_graphs(handle, selected_types, time_period):
+    all_dfs = load_data(handle)
     full = combine_types(all_dfs, selected_types)
     latest = all_dfs["all"]["upload_time"].max()
     df = filter_period(full, time_period, latest)

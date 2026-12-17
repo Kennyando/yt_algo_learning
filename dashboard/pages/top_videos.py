@@ -13,7 +13,6 @@ from theme import compact, fmt_duration
 # register page
 dash.register_page(__name__, path="/top-videos", name="Top Videos")
 
-all_dfs = load_data()
 
 layout = html.Div([
     html.H3("Top Videos"),
@@ -34,12 +33,14 @@ layout = html.Div([
 
 @callback(
     Output("top_video_cards", "children"),
+    Input("channel", "value"),
     Input("top_content_type_filter", "value"),
     Input("top_time_period_filter", "value"),
     Input("top_metric_filter", "value"),
 )
-def update_top_videos(content_type, time_period, metric):
+def update_top_videos(handle, content_type, time_period, metric):
     # choose the correct df and window (same window logic as the other pages)
+    all_dfs = load_data(handle)
     latest = all_dfs["all"]["upload_time"].max()
     df = filter_period(all_dfs[content_type], time_period, latest)
     if df.empty:

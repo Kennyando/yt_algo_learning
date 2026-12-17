@@ -20,8 +20,6 @@ from theme import (
 # register python file as a page and make it available at the path "/" which is the root of the website, as overview
 dash.register_page(__name__, path="/", name="Overview")  # / is also reserved for what you want to load by default
 
-all_dfs = load_data()
-
 BREAKOUT_AT = 3  # an upload this many times its usual (median of the last 20) counts as a breakout
 
 layout = html.Div([
@@ -101,12 +99,14 @@ def _insights(df, prev, metric):
     Output("overview_like_rate", "figure"),
     Output("overview_breakouts", "figure"),
     Output("overview_insights", "children"),
+    Input("channel", "value"),
     Input("overview_content_type_filter", "value"),
     Input("overview_metrics_dropdown", "value"),
     Input("overview_time_period_filter", "value"),
 )
 # follows order of the callback, first input in callback = first input in function that its decorating
-def update_overview(selected_types, metric, time_period):
+def update_overview(handle, selected_types, metric, time_period):
+    all_dfs = load_data(handle)
     label = METRIC_LABELS[metric]
     low = label.lower()
     titles = [
@@ -156,7 +156,7 @@ def update_overview(selected_types, metric, time_period):
     ]
 
     # ---------- monthly charts (the half-finished current month is hidden) ----------
-    monthly = drop_partial_month(df)
+    monthly = drop_partial_month(df, handle)
     group = ["upload_month", "content_type"]
     common = dict(x="upload_month", color="content_type",
                   color_discrete_map=TYPE_COLORS, category_orders={"content_type": TYPE_ORDER})

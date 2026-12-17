@@ -55,6 +55,25 @@ body {
   white-space: nowrap;
 }
  
+.channel_brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.data_as_of {
+  margin: 2px 0 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.channel_icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 .nav-links {
   display: flex;
   gap: 6px;

@@ -34,6 +34,7 @@ def fetch_channel(handle):
         'channel_id': response['items'][0]['id'],
         'handle': handle,
         'channel_title': response['items'][0]['snippet']['title'],
+        'channel_icon': response['items'][0]['snippet']['thumbnails']['default']['url'], #profile picture for the navbar
         'subscriber_count': int(channel_stats_raw['subscriberCount']) if 'subscriberCount' in channel_stats_raw else None,
         'total_view_count': int(channel_stats_raw['viewCount']),
         'video_count': int(channel_stats_raw['videoCount']),

@@ -86,12 +86,12 @@ def period_texts(period, latest, earliest):
             f"Previous {span} · {fmt_range(prev_start, prev_end)}")
 
 
-def drop_partial_month(df):
+def drop_partial_month(df, handle):
     """
     The month the data was pulled in is incomplete, which makes every monthly
     line/bar plunge on the right edge. Hide it unless the pull happened on the last day.
     """
-    asof = data_as_of()
+    asof = data_as_of(handle)
     if asof.day >= asof.days_in_month:
         return df
     cutoff = pd.Timestamp(year=asof.year, month=asof.month, day=1)

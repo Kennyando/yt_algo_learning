@@ -3,6 +3,7 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 from dash import html, dcc, callback, Input, Output
+from dash.exceptions import PreventUpdate
 
 from utils.data_loader import load_data, data_as_of
 from utils.helpers import (
@@ -16,24 +17,17 @@ from theme import (
 # year vs year: both years are laid over the same Jan-Dec axis so months line up
 dash.register_page(__name__, path="/compare", name="Compare Years")
 
-all_dfs = load_data()
-
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-YEARS = sorted((int(y) for y in all_dfs["all"]["upload_time"].dt.year.unique()), reverse=True)
-YEAR_OPTIONS = [{"label": str(y), "value": y} for y in YEARS]
 
 
-def _in_progress_year():
+def _in_progress_year(handle):
     """
     The year the data was pulled in (if it isn't finished) and how many of its months are complete.
     Used to stop a half-finished year being compared against a full one.
     """
-    asof = data_as_of()
+    asof = data_as_of(handle)
     complete = asof.month if asof.day >= asof.days_in_month else asof.month - 1
     return (asof.year, complete) if complete < 12 else (None, 12)
-
-
-PARTIAL_YEAR, COMPLETE_MONTHS = _in_progress_year()
 
 layout = html.Div([
     html.H3("Compare Years"),
@@ -43,10 +37,9 @@ layout = html.Div([
             id="compare_content_type", options=TYPE_OPTIONS, value="videos",
             inline=True, className="pill_group")),
         filter_group("Metric", metric_dropdown("compare_metric")),
-        filter_group("Year A", dcc.Dropdown(
-            id="compare_year_a", options=YEAR_OPTIONS, value=YEARS[min(1, len(YEARS) - 1)], clearable=False)),
-        filter_group("Year B", dcc.Dropdown(
-            id="compare_year_b", options=YEAR_OPTIONS, value=YEARS[0], clearable=False)),
+        # year options depend on the channel, so update_year_options fills them
+        filter_group("Year A", dcc.Dropdown(id="compare_year_a", clearable=False)),
+        filter_group("Year B", dcc.Dropdown(id="compare_year_b", clearable=False)),
         filter_group("Months", dcc.Checklist(
             id="compare_match", options=[{"label": "Same months only", "value": "match"}],
             value=["match"], inline=True, className="pill_group")),
@@ -67,11 +60,11 @@ layout = html.Div([
 ])
 
 
-def _month_cap(year, other_year, match):
+def _month_cap(year, other_year, match, partial_year, complete_months):
     """Last month of `year` that should be shown (12, or fewer for a year still in progress)."""
-    cap = COMPLETE_MONTHS if year == PARTIAL_YEAR else 12
-    if match and other_year == PARTIAL_YEAR:
-        cap = min(cap, COMPLETE_MONTHS)  # trim the finished year to the same months
+    cap = complete_months if year == partial_year else 12
+    if match and other_year == partial_year:
+        cap = min(cap, complete_months)  # trim the finished year to the same months
     return cap
 
 
@@ -104,6 +97,20 @@ def _line_fig(title, series, colors, hover, yfmt=None, ytitle=""):
 
 
 @callback(
+    Output("compare_year_a", "options"),
+    Output("compare_year_a", "value"),
+    Output("compare_year_b", "options"),
+    Output("compare_year_b", "value"),
+    Input("channel", "value"),
+)
+def update_year_options(handle):
+    """Years this channel has uploads in; defaults to the latest year (B) against the one before (A)."""
+    years = sorted(load_data(handle)["all"]["upload_time"].dt.year.unique().tolist(), reverse=True)
+    options = [{"label": str(y), "value": y} for y in years]
+    return options, years[min(1, len(years) - 1)], options, years[0]
+
+
+@callback(
     Output("compare_kpis", "children"),
     Output("compare_total", "figure"),
     Output("compare_median", "figure"),
@@ -112,13 +119,18 @@ def _line_fig(title, series, colors, hover, yfmt=None, ytitle=""):
     Output("compare_cumulative", "figure"),
     Output("compare_spread", "figure"),
     Output("compare_insights", "children"),
+    Input("channel", "value"),
     Input("compare_content_type", "value"),
     Input("compare_metric", "value"),
     Input("compare_year_a", "value"),
     Input("compare_year_b", "value"),
     Input("compare_match", "value"),
 )
-def update_compare(content_type, metric, year_a, year_b, match_values):
+def update_compare(handle, content_type, metric, year_a, year_b, match_values):
+    if year_a is None or year_b is None:
+        raise PreventUpdate  # first load: wait for update_year_options to pick the years
+    all_dfs = load_data(handle)
+    partial_year, complete_months = _in_progress_year(handle)
     label = METRIC_LABELS[metric]
     low = label.lower()
     titles = [
@@ -138,7 +150,8 @@ def update_compare(content_type, metric, year_a, year_b, match_values):
         year=base["upload_time"].dt.year, month=base["upload_time"].dt.month, value=base[metric],
         like_rate=np.where(base["views"] > 0, base["likes"] / base["views"] * 100, np.nan),
     )
-    cap_a, cap_b = _month_cap(year_a, year_b, match), _month_cap(year_b, year_a, match)
+    cap_a = _month_cap(year_a, year_b, match, partial_year, complete_months)
+    cap_b = _month_cap(year_b, year_a, match, partial_year, complete_months)
     # (label, colour, rows) per year; the label is the year itself so legends read "2020" / "2025"
     picks = [
         (str(year_a), YEAR_A_COLOR, base[(base["year"] == year_a) & (base["month"] <= cap_a)], cap_a),
@@ -243,11 +256,11 @@ def update_compare(content_type, metric, year_a, year_b, match_values):
         lines.append(f"Best month for total {low}: {bm[name_a]} in {name_a}, {bm[name_b]} in {name_b}.")
 
     notes = []
-    if PARTIAL_YEAR in (year_a, year_b):
-        last = MONTHS[COMPLETE_MONTHS - 1] if COMPLETE_MONTHS else "the start"
-        notes.append(f"{PARTIAL_YEAR} only has complete data through {last}"
+    if partial_year in (year_a, year_b):
+        last = MONTHS[complete_months - 1] if complete_months else "the start"
+        notes.append(f"{partial_year} only has complete data through {last}"
                      + (", so both years are limited to the same months." if match
-                        else f"; {PARTIAL_YEAR} is shown as it stands and will look smaller than a full year."))
+                        else f"; {partial_year} is shown as it stands and will look smaller than a full year."))
     notes.append("Months with no uploads show as gaps in the median and like-rate lines.")
 
     return kpis, total_fig, median_fig, uploads_fig, rate_fig, cum_fig, spread_fig, [
