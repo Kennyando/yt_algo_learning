@@ -2,6 +2,31 @@
 
 Pulls a channel's uploads from the YouTube Data API and shows them in a Dash dashboard, to see what makes a video do well from a data point of view.
 
+The dashboard is for exploring the data yourself, but it needs a local setup to run. So I also wrote up what I found in a short report you can just read. If you want to dig into the numbers behind it, the [setup steps](#setup) below get the dashboard running.
+
+**📄 [Read the report: Three Ways to Win on YouTube](report/report.pdf)**: how Ludwig, IShowSpeed and Danny Gonzalez run three different content strategies, 2025 vs 2026.
+
+## Key findings
+
+From the [report](report/report.pdf), comparing 1 January to 17 November in 2025 and 2026:
+
+- **Ludwig gets more out of every stream.** Each stream becomes three uploads: the stream, an edited video and a run of shorts. His shorts rose from 110 to 303 (2.75×), now bring 79% of his views, and the typical short did better (+51% median views).
+- **IShowSpeed makes the stream the event.** Official trailers announce each tour 4 to 11 days ahead, and his streams draw a median of 3.7M views each, 17× Ludwig's. Shorts from the same trips carry the reach: 3.0 billion views in 2026, up 16%.
+- **Danny Gonzalez shows a videos-only channel can still compete.** Three videos in 2026, no clip pipeline, and a median of 6.2M views per video, about four times Ludwig's.
+- **Shorts out-reach the streams behind them.** In both spotlights (Ludwig's GTA VI marathon, IShowSpeed's Africa tour) the shorts drew 4 to 6 times the views of their source streams, and the gap holds on likes, which every format counts the same way.
+
+The main caveats are in the report: views are not income, fan-made clips are not counted, YouTube changed how views are counted in 2025 and 2026, and three hand-picked channels cannot show what causes success in general. Every number can be rebuilt with [`report/analysis.ipynb`](report/analysis.ipynb).
+
+## Tech stack
+
+| Layer | Tools |
+|---|---|
+| Data collection | YouTube Data API v3 (`google-api-python-client`), `python-dotenv` for the API key |
+| Storage | SQLite (Python's built-in `sqlite3`), one database for every channel |
+| Cleaning and analysis | pandas, NumPy |
+| Dashboard | Plotly Dash (multi-page app with a shared channel dropdown), Plotly charts, custom CSS theme |
+| Report | Jupyter notebook, Plotly + kaleido for chart images, openpyxl for the Excel checklist, HTML/CSS printed to PDF with headless Chrome |
+
 **Try it without an API key:** the repo includes `dashboard/youtube.db` with 12 channels already fetched. Install the packages (step 1 of Setup), then [run the dashboard](#running-the-dashboard). You only need a key to fetch new channels or refresh the data.
 
 ## Pages
@@ -89,6 +114,12 @@ dashboard/
   utils/helpers.py      shared filters and UI pieces
   theme.py              chart styling
   youtube.db            the fetched data
+report/
+  report.pdf            the report
+  analysis.ipynb        every number and chart in the report
+  gta_shorts.xlsx       hand-checked GTA VI marathon shorts, with links and thumbnails
+  print/                HTML and images the PDF is printed from
+  requirements.txt      extra packages for the notebook (pip install -r report/requirements.txt)
 ```
 
 ## Status
