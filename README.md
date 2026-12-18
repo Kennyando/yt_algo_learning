@@ -2,7 +2,7 @@
 
 Pulls a channel's uploads from the YouTube Data API and shows them in a Dash dashboard, to see what makes a video do well from a data point of view.
 
-The dashboard is for exploring the data yourself, but it needs a local setup to run. So I also wrote up what I found in a short report you can just read.
+The dashboard is for exploring the data yourself for any specific channel, but it needs a local setup to run. So I also wrote up what I found in a short report you can just read.
 
 Both are built from the same SQLite database, which I filled from the YouTube Data API. Every number and chart in the report comes from [`report/analysis.ipynb`](report/analysis.ipynb). To run the dashboard yourself, follow the [setup steps](#setup) below.
 
