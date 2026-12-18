@@ -2,7 +2,7 @@
 
 Pulls a channel's uploads from the YouTube Data API and shows them in a Dash dashboard, to see what makes a video do well from a data point of view.
 
-The dashboard is for exploring the data yourself, but it needs a local setup to run. So I also wrote up what I found in a short report you can just read. If you want to dig into the numbers behind it, the [setup steps](#setup) below get the dashboard running.
+The dashboard is for exploring the data yourself for any specific channel, but it needs a local setup to run. So I also wrote up what I found in a short report you can just read. If you want to dig into the numbers behind it, the [setup steps](#setup) below get the dashboard running.
 
 **📄 [Read the report: Three Ways to Win on YouTube](report/report.pdf)**: how Ludwig, IShowSpeed and Danny Gonzalez run three different content strategies, 2025 vs 2026.
 
