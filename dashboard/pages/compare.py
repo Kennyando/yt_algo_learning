@@ -101,7 +101,7 @@ def _line_fig(title, series, colors, hover, yfmt=None, ytitle=""):
     Output("compare_year_a", "value"),
     Output("compare_year_b", "options"),
     Output("compare_year_b", "value"),
-    Input("channel", "value"),
+    Input("channel", "data"),
 )
 def update_year_options(handle):
     """Years this channel has uploads in; defaults to the latest year (B) against the one before (A)."""
@@ -119,7 +119,7 @@ def update_year_options(handle):
     Output("compare_cumulative", "figure"),
     Output("compare_spread", "figure"),
     Output("compare_insights", "children"),
-    Input("channel", "value"),
+    Input("channel", "data"),
     Input("compare_content_type", "value"),
     Input("compare_metric", "value"),
     Input("compare_year_a", "value"),

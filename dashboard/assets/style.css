@@ -204,6 +204,94 @@ h3 {
   background: var(--surface-raised) !important;
 }
 
+/* channel picker in the navbar: a text box with a list under it.
+   The list shows while anything inside the picker has focus (the box or a
+   list item), so clicking an item doesn't close the list first. */
+.channel_picker {
+  position: relative;
+  width: 220px;
+}
+
+/* dash 4 puts className on a wrapper div, the real <input> is inside it */
+.channel_box {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius);
+  padding: 6px 12px;
+}
+
+.channel_box:focus-within {
+  border-color: var(--accent) !important;
+}
+
+.channel_box input {
+  width: 100%;
+  background: transparent !important;
+  color: var(--text) !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  padding: 0;
+  font: inherit;
+}
+
+/* the placeholder holds the picked channel's name, so it reads like a value
+   until you click in, then dims to show you can type */
+.channel_box input::placeholder {
+  color: var(--text);
+  opacity: 1;
+}
+
+.channel_box input:focus::placeholder {
+  color: var(--text-muted);
+}
+
+.channel_menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 260px;
+  overflow-y: auto;
+  z-index: 500;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 4px;
+}
+
+.channel_picker:focus-within .channel_menu {
+  display: block;
+}
+
+.channel_option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  color: var(--text);
+  padding: 6px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.channel_option:hover,
+.channel_option:focus {
+  background: var(--accent-soft);
+  outline: none;
+}
+
+.channel_empty {
+  padding: 6px 10px;
+  color: var(--text-muted);
+}
+
 /*dash has an auto set outline for its dropdowns so need to disable*/
 .dash-dropdown-search-container:focus-within {
   outline: none !important;

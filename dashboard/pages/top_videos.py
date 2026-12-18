@@ -33,7 +33,7 @@ layout = html.Div([
 
 @callback(
     Output("top_video_cards", "children"),
-    Input("channel", "value"),
+    Input("channel", "data"),
     Input("top_content_type_filter", "value"),
     Input("top_time_period_filter", "value"),
     Input("top_metric_filter", "value"),

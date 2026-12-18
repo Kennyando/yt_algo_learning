@@ -78,7 +78,7 @@ def _trend_lines(fig, df, x, y):
     Output("misc_views_likes_scatter", "figure"),
     Output("misc_views_duration_scatter", "figure"),
     Output("misc_upload_gap_hist", "figure"),
-    Input("channel", "value"),
+    Input("channel", "data"),
     Input("misc_content_type_filter", "value"),
     Input("misc_time_period_filter", "value"),
 )

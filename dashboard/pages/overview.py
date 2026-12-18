@@ -99,7 +99,7 @@ def _insights(df, prev, metric):
     Output("overview_like_rate", "figure"),
     Output("overview_breakouts", "figure"),
     Output("overview_insights", "children"),
-    Input("channel", "value"),
+    Input("channel", "data"),
     Input("overview_content_type_filter", "value"),
     Input("overview_metrics_dropdown", "value"),
     Input("overview_time_period_filter", "value"),
