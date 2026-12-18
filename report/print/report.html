@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Three Ways to Win on YouTube</title>
+<style>
+  @page { size: A4; margin: 14mm 16mm 15mm; }
+  body { font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #1f2328; margin: 0; }
+  h1 { font-size: 22pt; line-height: 1.2; margin: 0 0 6pt; font-weight: 600; }
+  h2 { font-size: 15pt; margin: 0 0 8pt; padding-bottom: 4pt; border-bottom: 1px solid #d0d7de; font-weight: 600; }
+  h3 { font-size: 12pt; margin: 16pt 0 6pt; font-weight: 600; }
+  h2, h3 { break-after: avoid; }
+  p { margin: 0 0 8pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 4pt; break-inside: avoid; }
+  h2:has(.icon) { display: flex; align-items: center; gap: 8pt; }
+  h2 .icon { width: 26pt; height: 26pt; border-radius: 50%; flex: none; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; margin: 0 0 16pt; }
+  .kpi { border: 1px solid #d0d7de; border-radius: 8pt; padding: 10pt; background: #f8fafc; }
+  .kpi img { width: 22pt; height: 22pt; border-radius: 50%; float: right; }
+  .kpi .big { font-size: 18pt; font-weight: 700; color: #0969da; line-height: 1.1; margin-bottom: 4pt; }
+  .kpi .lbl { font-size: 8.5pt; color: #59636e; line-height: 1.35; clear: none; }
+  .creators { display: flex; gap: 10pt; margin: 12pt 0 14pt; }
+  .creator { flex: 1; border: 1px solid #d0d7de; border-radius: 8pt; padding: 12pt 10pt; text-align: center; background: #f8fafc; }
+  .creator img { width: 56pt; height: 56pt; border-radius: 50%; }
+  .creator .name { font-weight: 600; font-size: 12pt; margin-top: 6pt; }
+  .creator .subs { color: #59636e; font-size: 8.5pt; }
+  .creator .strat { font-size: 8.5pt; margin-top: 6pt; line-height: 1.35; }
+  .flowbox { display: flex; justify-content: center; margin: 8pt 0 4pt; padding: 4mm; border: 1px solid #d0d7de; border-radius: 8pt; background: #f8fafc; break-inside: avoid; }
+  .fl { position: relative; }
+  .fl > * { position: absolute; }
+  .fl img.wide { width: 38mm; border-radius: 4pt; display: block; }
+  .fl img.tall { width: 13mm; border-radius: 4pt; }
+  .fl .src { width: 38mm; }
+  .fl .badge { position: absolute; right: 3pt; bottom: 3pt; background: rgba(0,0,0,.72); color: #fff; font-size: 7.5pt; padding: 1pt 4pt; border-radius: 3pt; }
+  .fl .moretile { width: 13mm; height: 23.11mm; border-radius: 4pt; background: #e6eaef; color: #59636e; font-size: 8.5pt; font-weight: 600; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.2; }
+  .fl .cap { font-size: 8.5pt; color: #59636e; line-height: 1.3; }
+  .fl .cap b { color: #1f2328; }
+  .fl .cap span { font-size: 7.5pt; }
+  .fl .cap.center { text-align: center; }
+  .fl .cap.side { transform: translateY(-50%); }
+  .fl .arrowlbl { z-index: 1; white-space: nowrap; font-size: 7.5pt; color: #59636e; text-align: center; }
+  .flownote { font-size: 8.5pt; color: #59636e; margin-top: 2pt; }
+  .byline { color: #59636e; margin-bottom: 2pt; }
+  .repo { margin-bottom: 16pt; }
+  section { margin-top: 22pt; }
+  section.first { margin-top: 0; }
+  section.newpage { break-before: page; margin-top: 0; }
+  section > h2 + p.lead { break-after: avoid; }
+  .lead { }
+
+  /* tables: never split, zebra rows, clear header */
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; break-inside: avoid; font-size: 10pt; }
+  th { background: #f0f3f6; text-align: left; font-weight: 600; }
+  th, td { padding: 6pt 8pt; border-bottom: 1px solid #d0d7de; vertical-align: top; }
+  tbody tr:nth-child(even) td { background: #f8fafc; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  td:first-child { font-weight: 600; }
+
+  figure { margin: 8pt 0 6pt; break-inside: avoid; }
+  figure img { width: 100%; display: block; margin: 0 auto; }
+  figcaption { font-size: 8.5pt; color: #59636e; margin-top: 4pt; text-align: center; }
+  .keep { break-inside: avoid; }
+  code { font-family: Consolas, monospace; font-size: 9pt; background: #f0f3f6; padding: 0 3pt; border-radius: 3px; }
+  a { color: #0969da; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<section class="first">
+<h1>Three Ways to Win on YouTube: Ludwig, IShowSpeed and Danny Gonzalez (2025 vs 2026)</h1>
+<p class="byline">18 December 2026 · Kennan</p>
+<p class="repo">Code, data and dashboard: <a href="https://github.com/Kennyando/yt_algo_learning">github.com/Kennyando/yt_algo_learning</a></p>
+<div class="creators">
+  <div class="creator"><img src="icon_ludwig.jpg" alt=""><div class="name">Ludwig</div><div class="subs">7.1M subscribers</div><div class="strat">One stream, three uploads: the stream, an edited video and shorts</div></div>
+  <div class="creator"><img src="icon_speed.jpg" alt=""><div class="name">IShowSpeed</div><div class="subs">63.9M subscribers</div><div class="strat">Stream-first: trailers build up each trip, the streams are the event, shorts follow</div></div>
+  <div class="creator"><img src="icon_danny.jpg" alt=""><div class="name">Danny Gonzalez</div><div class="subs">7.3M subscribers</div><div class="strat">Occasional, high-effort videos; almost no shorts</div></div>
+</div>
+
+<h2>Executive summary</h2>
+<p class="lead">Two of the three creators grew in 2026 by turning long-form content into many more shorts; the third grew nothing new and still earns the most views per video.</p>
+<ul>
+  <li><strong>Ludwig turns one stream into three uploads: the stream itself, an edited video and a run of shorts.</strong> In 2026 the shorts did the growing: they rose from 110 to 303 in the same calendar window and now bring 79% of his views (58% in 2025). Each short also did better: median views per short rose 51%, to 1.7M.</li>
+  <li><strong>IShowSpeed puts the stream at the centre.</strong> Official trailers announce each trip a few days ahead, and his streams drew a median of 3.7M views each in 2026, 17 times Ludwig’s. Shorts from the same trips follow: he tripled them (45 to 138), and they bring 76% of his views, 3.0 billion in total (up 16%), though the typical short fell 54%, to 13.8M.</li>
+  <li><strong>Danny Gonzalez shows a videos-only channel can still compete.</strong> He posted 3 videos in 2026, and videos bring 94% of his views. His median of 6.2M per video is about four times Ludwig’s.</li>
+  <li><strong>The repackaged versions out-earn the stream, in views.</strong> During Ludwig’s GTA VI marathon, the 14 streams drew 5.8M views, the GTA video posted as it ended drew 1.3M, and 20 checked clips drew 33.6M. On IShowSpeed’s Africa tour, shorts drew 574M views against 145M for the streams. Both gaps hold on likes, which every format counts the same way.</li>
+</ul>
+<p><strong>What it suggests:</strong> a streamer can treat the stream as raw material to repackage (Ludwig) or as the main event to build up to (IShowSpeed), and shorts bring most of the reach either way; a videos-only channel needs every upload to land.</p>
+<p><strong>Main caveat:</strong> this measures views only. Sponsorships and donations are not public, clips that fans post on their own channels are not counted (so real reach is likely larger), and 2026 uploads have had less time to collect views than 2025 ones.</p>
+</section>
+
+<section class="newpage">
+<div class="keep"><h2>Question and scope</h2>
+<p class="lead">The question: what are three creators with very different content strategies doing well, and how did that change from 2025 to 2026?</p>
+<div class="kpis">
+  <div class="kpi"><img src="icon_ludwig.jpg" alt=""><div class="big">2.75×</div><div class="lbl">Ludwig’s shorts, 110 → 303; they now bring 79% of his views</div></div>
+  <div class="kpi"><img src="icon_speed.jpg" alt=""><div class="big">17×</div><div class="lbl">IShowSpeed’s median views per stream against Ludwig’s (3.7M vs 214K)</div></div>
+  <div class="kpi"><img src="icon_danny.jpg" alt=""><div class="big">6.2M</div><div class="lbl">Danny Gonzalez’s median views per video, from 3 videos and no clip pipeline</div></div>
+  <div class="kpi"><div class="big">4–6×</div><div class="lbl">Views the clips drew over their source streams in both spotlights; the gap holds on likes</div></div>
+</div></div>
+<p>Each creator is measured against their own past, not against each other. Subscriber counts differ ninefold, so comparing raw views would only say which channel is bigger.</p>
+<p><strong>Window:</strong> 1 January to 17 November in 2026, against the same dates in 2025. The data was fetched on 17 December 2026, and the last 30 days are left out so the newest uploads, which have barely started collecting views, do not drag 2026 down.</p>
+<p><strong>Out of scope:</strong> each creator’s secondary channels (clip, VOD and second channels) are not included, so their full output is larger than shown here. The question of what the algorithm favours across many channels is left for a later modelling project.</p>
+</section>
+
+<section class="newpage">
+<h2>Data and method</h2>
+<p class="lead">Every number comes from public YouTube data, processed by code anyone can rerun.</p>
+<ol>
+  <li><strong>Fetch:</strong> the YouTube Data API v3 returns every public upload on each main channel, with views, likes, comments, length and upload time.</li>
+  <li><strong>Clean:</strong> each upload is labelled a video, a short or a stream (see the definitions below), then stored in one SQLite database.</li>
+  <li><strong>Analyse:</strong> a Jupyter notebook reads that database through the same code as the project’s dashboard, so the report and the dashboard cannot disagree.</li>
+</ol>
+<h3>Definitions</h3>
+<table>
+  <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>Short</td><td>90 seconds or less, uploaded after YouTube Shorts launched (18 March 2021).</td></tr>
+    <tr><td>Stream</td><td>A past livestream (the API marks it), whatever its length.</td></tr>
+    <tr><td>Video</td><td>Everything else.</td></tr>
+    <tr><td>Breakout</td><td>An upload with at least 3 times the median views of the previous 20 uploads of the same format on that channel.</td></tr>
+  </tbody>
+</table>
+<p><strong>Why medians:</strong> one viral upload can double an average. The median is the typical upload, so most comparisons here use it.</p>
+<p><strong>Checking which shorts came from which upload:</strong> a short can link to the stream or video it was clipped from, but the API does not expose that link. For Ludwig’s GTA VI marathon, every short in the window was opened on YouTube and checked for that link or a GTA game tag, then confirmed by eye. The result, with links and thumbnails, is in <code>gta_shorts.xlsx</code>.</p>
+</section>
+
+<section>
+<div class="keep"><h2><img class="icon" src="icon_ludwig.jpg" alt="">Ludwig: one stream, three uploads</h2>
+<p class="lead">Ludwig repackages his streams three ways: the full stream, an edited video (his videos credit an editor) and a run of shorts. In 2026 the shorts did the growing: he nearly tripled them, and each short did better than the year before.</p>
+<table>
+  <thead><tr><th>Format</th><th class="num">Uploads<br>2025 → 2026</th><th class="num">Median views<br>2025 → 2026</th><th class="num">Breakout rate<br>2025 → 2026</th></tr></thead>
+  <tbody>
+    <tr><td>Shorts</td><td class="num">110 → 303</td><td class="num">1.10M → 1.66M (+51%)</td><td class="num">22.7% → 15.8%</td></tr>
+    <tr><td>Streams</td><td class="num">183 → 213</td><td class="num">160K → 214K (+33%)</td><td class="num">3.3% → 5.6%</td></tr>
+    <tr><td>Videos</td><td class="num">79 → 84</td><td class="num">1.80M → 1.59M (−12%)</td><td class="num">2.5% → 3.6%</td></tr>
+  </tbody>
+</table></div>
+<p>He posted 1.4 shorts per stream in 2026, up from 0.6. The breakout rate for shorts fell even as the median rose: with so many more shorts, a typical one now does well, so fewer stand far above the rest.</p>
+
+<div class="keep">
+<h3>Spotlight: the GTA VI marathon (20 November to 4 December 2026)</h3>
+<p>The marathon shows the strategy at small scale: 14 streams in 15 days, sponsored by Red Bull, AT&amp;T and Alienware, then a GTA video and a steady run of clips from them.</p>
+<div class="flowbox"><div class="fl" style="width:150.50mm;height:51.49mm"><div class="src" style="left:0;top:15.06mm"><img class="wide" src="l_stream.jpg" alt=""><span class="badge">+13 more</span></div><div class="cap center" style="left:0;top:37.93mm;width:38mm"><b>14 streams</b><br>5.8M views</div><svg class="conn" style="left:38mm;top:0" width="16mm" height="51.49mm" viewBox="0 0 16 51.49"><path d="M0 25.74 H6.40 M6.40 10.69 V39.93" stroke="#8c959f" stroke-width="0.55" fill="none"/><path d="M6.40 10.69 H15.20" stroke="#8c959f" stroke-width="0.55" fill="none"/><path d="M6.40 39.93 H15.20" stroke="#8c959f" stroke-width="0.55" fill="none"/><path d="M13.40 9.39 L16.00 10.69 L13.40 11.99 Z" fill="#8c959f"/><path d="M13.40 38.63 L16.00 39.93 L13.40 41.23 Z" fill="#8c959f"/></svg><img class="wide" style="left:54mm;top:0.00mm" src="l_video.jpg" alt=""><img class="tall" style="left:54.00mm;top:28.38mm" src="l_short1.jpg" alt=""><img class="tall" style="left:68.50mm;top:28.38mm" src="l_short2.jpg" alt=""><img class="tall" style="left:83.00mm;top:28.38mm" src="l_short3.jpg" alt=""><div class="moretile" style="left:97.50mm;top:28.38mm">+17<br>more</div><div class="cap side" style="left:114.50mm;top:10.69mm;width:36mm"><b>1 GTA video</b><br>1.3M views<br><span>matched by game and timing</span></div><div class="cap side" style="left:114.50mm;top:39.93mm;width:36mm"><b>20 GTA shorts</b><br>33.6M views<br><span>17 link to a stream, 3 by GTA game tag</span></div></div></div>
+</div>
+<p>The clips drew 5.8 times the views of the streams they came from, and far more than the video. On likes, which every format counts the same way, the gap is wider still: 37 times the streams’ likes. Of the 25 shorts posted in those days, 20 were confirmed as GTA clips through a link to the source stream or a GTA game tag, and checked by eye. The video, <em>Escaping Max Stars in Every GTA</em>, went up the day the marathon ended. Shorts clip videos too: one short in the window links to his video <em>Beating Steam’s Most Refunded Game</em>.</p>
+<p>The streams carry the sponsorship money, which views do not show; the clips carry the reach. The marathon falls after the main window, so these uploads were still collecting views when the data was fetched.</p>
+<div class="keep"><figure>
+  <img style="width:76%" src="gta.png" alt="GTA VI marathon: every upload, clips above streams">
+  <figcaption>analysis.ipynb and gta_shorts.xlsx · Ludwig main channel, every upload 20 Nov to 4 Dec 2026 · views at 17 Dec 2026</figcaption>
+</figure>
+<p>The streams sit in a tight band of 0.3M to 0.6M views each, while the clips spread from 0.2M to over 6M: a few hits carry the total.</p></div>
+</section>
+
+<section class="newpage">
+<div class="keep"><h2><img class="icon" src="icon_speed.jpg" alt="">IShowSpeed: the stream is the event</h2>
+<p class="lead">IShowSpeed builds his channel around live events. Official trailers announce each trip a few days ahead, the streams are the main event, and shorts from the same trips carry the reach afterwards. His streams drew a median of 3.66M views each in 2026, 17 times Ludwig’s, and they were the only format whose share of his views grew (19% to 23%).</p>
+<table>
+  <thead><tr><th>Format</th><th class="num">Uploads<br>2025 → 2026</th><th class="num">Median views<br>2025 → 2026</th><th class="num">Breakout rate<br>2025 → 2026</th></tr></thead>
+  <tbody>
+    <tr><td>Shorts</td><td class="num">45 → 138</td><td class="num">30.0M → 13.8M (−54%)</td><td class="num">22.2% → 14.5%</td></tr>
+    <tr><td>Streams</td><td class="num">169 → 149</td><td class="num">2.65M → 3.66M (+38%)</td><td class="num">7.1% → 10.1%</td></tr>
+    <tr><td>Videos</td><td class="num">6 → 13</td><td class="num">1.55M → 1.60M (+3%)</td><td class="num">16.7% → 0%</td></tr>
+  </tbody>
+</table></div>
+<p>Total views from shorts rose from 2.58 billion to 3.01 billion (+16%). He posted 0.9 shorts per stream in 2026, up from 0.3. Videos stay a side format, under 1% of his views.</p>
+
+<div class="keep">
+<h3>The build-up: a trailer before each series</h3>
+<p>Each of his five tours since August 2025 was announced with an official trailer or teaser, and the tour’s streams began 4 to 11 days later.</p>
+<table>
+  <thead><tr><th>Trailer</th><th>Posted</th><th>First stream of the series</th><th class="num">Days later</th><th class="num">Streams in<br>next 30 days</th></tr></thead>
+  <tbody>
+    <tr><td>Speed Does America</td><td>18 Aug 2025</td><td>irl stream in America, Day 1 of 35 (Miami)</td><td class="num">11</td><td class="num">41</td></tr>
+    <tr><td>Speed does Africa</td><td>21 Dec 2025</td><td>irl stream in Angola</td><td class="num">8</td><td class="num">21</td></tr>
+    <tr><td>The Caribbean Tour</td><td>20 Apr 2026</td><td>irl stream in Trinidad &amp; Tobago</td><td class="num">5</td><td class="num">13</td></tr>
+    <tr><td>World Cup 2026 Tour (teaser)</td><td>9 Jun 2026</td><td>irl stream at the World Cup opening</td><td class="num">4</td><td class="num">21</td></tr>
+    <tr><td>The Return to Asia</td><td>3 Dec 2026</td><td>irl stream in China (Shanghai)</td><td class="num">4</td><td class="num">7 so far</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Four more trailers announced other streamed series: two seasons of <em>Speed Goes Pro</em>, a Minecraft series with Kai, and a GTA 6 collaboration. Ludwig’s channel has no trailers. This shows the build-up, not that the trailers brought viewers: the public data has no traffic sources.</p>
+
+<div class="keep">
+<h3>Spotlight: the Africa IRL tour (29 December 2025 to 29 January 2026)</h3>
+<p>The Africa tour shows the whole pattern: a trailer on 21 December, 28 streams from 20 countries in a month, and shorts filmed on the same trips. The shorts brought four times the views of the streams, and 3.8 times the likes.</p>
+<div class="flowbox"><div class="fl" style="width:143.50mm;height:34.61mm"><img class="tall" style="left:0;top:0" src="s_trailer.jpg" alt=""><div class="cap center" style="left:-7mm;top:25.61mm;width:27mm"><b>1 trailer</b><br>21 Dec · 3.1M views</div><svg style="left:13.00mm;top:0" width="18mm" height="23.11mm" viewBox="0 0 18 23.11"><path d="M0.8 11.56 H17.20" stroke="#8c959f" stroke-width="0.55" fill="none"/><path d="M15.40 10.26 L18.00 11.56 L15.40 12.86 Z" fill="#8c959f"/></svg><div class="arrowlbl" style="left:7.00mm;top:4.56mm;width:30.00mm">builds up to</div><div class="src" style="left:31.00mm;top:0.87mm"><img class="wide" src="s_stream.jpg" alt=""><span class="badge">+27 more</span></div><div class="cap center" style="left:31.00mm;top:25.61mm;width:38mm"><b>28 streams</b><br>145M views</div><svg style="left:69.00mm;top:0" width="18mm" height="23.11mm" viewBox="0 0 18 23.11"><path d="M0.8 11.56 H17.20" stroke="#8c959f" stroke-width="0.55" fill="none"/><path d="M15.40 10.26 L18.00 11.56 L15.40 12.86 Z" fill="#8c959f"/></svg><div class="arrowlbl" style="left:63.00mm;top:4.56mm;width:30.00mm">same trip</div><img class="tall" style="left:87.00mm;top:0" src="s_short1.jpg" alt=""><img class="tall" style="left:101.50mm;top:0" src="s_short2.jpg" alt=""><img class="tall" style="left:116.00mm;top:0" src="s_short3.jpg" alt=""><div class="moretile" style="left:130.50mm;top:0">+19<br>more</div><div class="cap center" style="left:87.00mm;top:25.61mm;width:56.50mm"><b>22 shorts</b><br>574M views</div></div></div>
+<p class="flownote">The shorts were filmed on the same trips as the streams, not clipped from them. The stream shown is the Mozambique stream behind the cheetah short.</p>
+</div>
+<p>The standout, <em>I Raced A Cheetah!</em> (3 January), drew 138M views, about 63 times the 2.2M of that day’s Mozambique stream. <em>Swimming In The Devil’s Pool!</em> drew 60M against 2.4M for that day’s Zambia stream.</p>
+<div class="keep"><figure>
+  <img style="width:72%" src="africa.png" alt="Africa tour: every upload, shorts above streams">
+  <figcaption>analysis.ipynb · IShowSpeed main channel, every upload 29 Dec 2025 to 29 Jan 2026 · views at 17 Dec 2026</figcaption>
+</figure>
+<p>Almost every short sits above almost every stream, so the gap is not down to one viral hit: the cheetah short alone is 138M of the 574M.</p></div>
+</section>
+
+<section class="newpage">
+<div class="keep"><h2><img class="icon" src="icon_danny.jpg" alt="">Danny Gonzalez: the videos-only counter-example</h2>
+<p class="lead">Danny Gonzalez posted three videos in the 2026 window, about one every three months, and each drew 6M to 8.7M views. Videos bring 94% of his views; his four shorts drew a median of 139K.</p>
+<table>
+  <thead><tr><th>Uploaded</th><th>Video</th><th class="num">Views</th><th class="num">Against his 2025<br>median (8.3M)</th></tr></thead>
+  <tbody>
+    <tr><td>30 Oct 2026</td><td>i switched to a flip phone to see if it ruins my life</td><td class="num">6.0M</td><td class="num">0.7×</td></tr>
+    <tr><td>26 Jun 2026</td><td>the weirdest houses on zillow</td><td class="num">6.2M</td><td class="num">0.7×</td></tr>
+    <tr><td>27 Mar 2026</td><td>Foods That Should Not Exist</td><td class="num">8.7M</td><td class="num">1.1×</td></tr>
+  </tbody>
+</table></div>
+<p>His 2026 median of 6.2M per video is about four times Ludwig’s (1.6M) and IShowSpeed’s (1.6M). He reached that with no clip pipeline and almost no shorts.</p>
+<p>The sample is small: 4 videos in the 2025 window and 3 in 2026. Two of the three 2026 videos sit below his 2025 median, which is too few to call a decline. He also built his audience over a decade (since 2014), so his results show that this strategy <em>can</em> work, not that it works for a new channel.</p>
+</section>
+
+<section>
+<div class="keep"><h2>Head to head</h2>
+<p class="lead">The two streamers grew their output and their total views; Danny Gonzalez posted a handful of videos and kept the best engagement.</p>
+<table>
+  <thead><tr><th>Creator</th><th class="num">Uploads<br>2025 → 2026</th><th class="num">Total views<br>2025 → 2026</th><th class="num">Like rate<br>2025 → 2026</th></tr></thead>
+  <tbody>
+    <tr><td>Ludwig</td><td class="num">372 → 600</td><td class="num">423M → 1.10B (×2.6)</td><td class="num">3.3% → 2.3%</td></tr>
+    <tr><td>IShowSpeed</td><td class="num">220 → 300</td><td class="num">3.22B → 3.94B (+23%)</td><td class="num">2.4% → 2.4%</td></tr>
+    <tr><td>Danny Gonzalez</td><td class="num">5 → 7</td><td class="num">41M → 22M (−46%)</td><td class="num">3.5% → 3.5%</td></tr>
+  </tbody>
+</table></div>
+<p>Like rate is likes per 100 views. Ludwig’s fell as shorts took over: his shorts drew 2.4 likes per 100 views in 2026, down from 3.5.</p>
+<div class="keep"><figure>
+  <img src="mix.png" alt="Share of views by format, 2025 and 2026">
+  <figcaption>analysis.ipynb · youtube.db fetched 17 Dec 2026 · main channels, uploads 1 Jan to 17 Nov, 2025 and 2026</figcaption>
+</figure>
+<p>Ludwig’s mix moved most: shorts went from 58% to 79% of his views, mostly at the expense of videos. IShowSpeed’s mix barely moved, because shorts were already his main format in 2025; streams were the one format whose share grew.</p></div>
+<div class="keep"><figure>
+  <img src="monthly.png" alt="Shorts posted per month, Ludwig and IShowSpeed">
+  <figcaption>analysis.ipynb · shorts on each main channel per calendar month, Jan 2025 to Nov 2026</figcaption>
+</figure>
+<p>The ramp-up was gradual, not a single campaign. Ludwig stepped up from early 2026 and stayed there; IShowSpeed’s output jumped during the Africa tour, dipped, then climbed again from April.</p></div>
+</section>
+
+<section class="newpage">
+<h2>Takeaways</h2>
+<p class="lead">Three observations, each limited to what three channels can show.</p>
+<ol>
+  <li><strong>Streamers use the stream in two different ways, and shorts carry the reach in both.</strong> Ludwig treats a stream as raw material and gets more out of it: an edited video and far more shorts per stream (0.6 to 1.4). IShowSpeed treats the stream as the event: trailers build up to each trip, his streams average 17 times Ludwig’s views, and shorts from the same trips follow. In both spotlights the shorts drew 4 to 6 times the views of the streams behind them, and stream views still grew.</li>
+  <li><strong>More output pays off differently at different scales.</strong> Ludwig tripled his shorts and the typical short still got better. IShowSpeed tripled his and the typical short halved, while total views still rose. One possible reading: an audience can absorb more clips up to a point, and IShowSpeed is nearer that point. Three channels cannot confirm it.</li>
+  <li><strong>A videos-only channel works when every upload is an event, and every miss shows.</strong> Danny Gonzalez’s 6.2M median per video is the highest here. With only three uploads, one weaker video moves the whole year: his total video views fell from 39.2M to 20.9M.</li>
+</ol>
+
+<h2 style="margin-top:20pt">Limitations and next steps</h2>
+<p class="lead">The biggest limit is video age: views are counted once, at fetch time, so 2026 uploads have had months less to collect them than 2025 ones.</p>
+<ul>
+  <li><strong>Video age.</strong> Leaving out the last 30 days and using medians softens this, but does not remove it. Small year-on-year drops should be read as flat. Ludwig’s and IShowSpeed’s growth came despite this handicap.</li>
+  <li><strong>View counting changed twice.</strong> Since 31 March 2025 every start or replay of a Short counts as a view, and since 24 August 2026 every format counts a view from its first frame. Shorts and long-form views are therefore not like for like, and some of 2026’s long-form growth may come from the change, because younger uploads collected more of their views under the new rule. The clips-versus-streams finding holds on likes, which every format counts the same way.</li>
+  <li><strong>Views are not income.</strong> Sponsorships (the GTA VI streams carried three), memberships and stream donations are not public. A strategy with fewer views can still earn more.</li>
+  <li><strong>Fan clips are not counted.</strong> Fans and clip channels repost these creators’ moments on their own channels, and those views do not appear here. Real reach is most likely much larger than stated, especially for the stream-based creators.</li>
+  <li><strong>Stream links were checked by hand.</strong> The API does not expose which stream a short came from. YouTube’s game tag can also be wrong: one short tagged GTA V was not GTA content and was counted out.</li>
+  <li><strong>A small, hand-picked sample.</strong> Three main channels, chosen for their contrasting strategies, can show what these creators did. They cannot show what causes success on YouTube in general.</li>
+</ul>
+<h3>Next steps</h3>
+<ul>
+  <li>Save a snapshot of every upload’s views on each fetch, so growth can be compared at the same age (views after 7 days, after 30 days).</li>
+  <li>Fetch many more channels and model which traits (format, length, upload timing, output) predict a breakout, to test the patterns seen here.</li>
+  <li>Test a hypothesis this data hints at but cannot settle: subscriber count matters less to a video’s views than it used to.</li>
+</ul>
+</section>
+
+<section class="newpage">
+<div class="keep"><h2>Appendix: code, data and definitions</h2>
+<p class="lead">Everything behind this report is in the project repository, and the numbers can be rebuilt from it.</p>
+<table>
+  <thead><tr><th>Item</th><th>What it holds</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://github.com/Kennyando/yt_algo_learning">Repository</a></td><td>The full project: data pipeline, dashboard and this report</td></tr>
+    <tr><td><a href="https://github.com/Kennyando/yt_algo_learning/blob/main/report/analysis.ipynb">analysis.ipynb</a></td><td>Every number and chart in this report, rerunnable</td></tr>
+    <tr><td><a href="https://github.com/Kennyando/yt_algo_learning/blob/main/report/gta_shorts.xlsx">gta_shorts.xlsx</a></td><td>The 25 GTA VI marathon shorts, with links, thumbnails and the evidence for each</td></tr>
+    <tr><td><a href="https://github.com/Kennyando/yt_algo_learning/tree/main/dashboard">Dashboard</a></td><td>Interactive version for all 12 fetched channels (runs locally; see the README)</td></tr>
+  </tbody>
+</table></div>
+<h3>Columns used</h3>
+<table>
+  <thead><tr><th>Column</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td>Views, likes</td><td>Counts at fetch time (17 December 2026).</td></tr>
+    <tr><td>Like rate</td><td>Likes per 100 views, summed over the uploads in a group.</td></tr>
+    <tr><td>Share of views</td><td>A format’s views as a share of all views the channel’s uploads in the window drew.</td></tr>
+    <tr><td>Breakout rate</td><td>The share of uploads that reached 3 times the median of the previous 20 uploads of the same format.</td></tr>
+  </tbody>
+</table>
+</section>
+
+</body>
+</html>

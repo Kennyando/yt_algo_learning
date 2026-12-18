@@ -1,0 +1,7 @@
+# everything the dashboard needs, plus what the report notebook adds
+-r ../requirements.txt
+
+ipykernel>=6.29     # run the notebook (VS Code or Jupyter)
+nbconvert>=7.16     # run it from the command line: jupyter nbconvert --execute
+kaleido>=1.0        # export Plotly charts as PNGs (uses your installed Chrome)
+openpyxl>=3.1       # read/write gta_shorts.xlsx
