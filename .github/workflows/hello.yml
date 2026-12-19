@@ -1,0 +1,9 @@
+name: Hello #message when button is clicked
+on:
+    workflow_dispatch: #adds the run workflow
+
+jobs:
+    hello: #job name
+        runs-on: ubuntu-latest #what do you want to run the action on, could be windows latest or mac
+        steps:
+            - run: echo "It works"
