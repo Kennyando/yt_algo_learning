@@ -1,6 +1,8 @@
 name: Hello #message when button is clicked
 on:
     workflow_dispatch: #adds the run workflow
+    schedule: 
+        - cron: "44 * * * *" # every asterisk is one breakpoint or method of interval
 
 jobs:
     hello: #job name
