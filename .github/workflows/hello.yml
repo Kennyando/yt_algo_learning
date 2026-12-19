@@ -1,8 +1,8 @@
-name: Hello #message when button is clicked
+name: Hello #the workflows name in the actions tab
 on:
     workflow_dispatch: #adds the run workflow
     schedule: 
-        - cron: "44 * * * *" # every asterisk is one breakpoint or method of interval
+        - cron: "13 * * * *" # every asterisk is one breakpoint or method of interval
 
 jobs:
     hello: #job name
@@ -13,4 +13,7 @@ jobs:
               with:
                  python-version: "3.13"
             - run: pip install pandas
-            - run: python hello.py
+            - run: pip install google-api-python-client
+            - run: python scripts.py
+              env:
+                  YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
