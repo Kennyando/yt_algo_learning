@@ -6,4 +6,9 @@ jobs:
     hello: #job name
         runs-on: ubuntu-latest #what do you want to run the action on, could be windows latest or mac
         steps:
-            - run: echo "It works"
+            - uses: actions/checkout@v7   #downloads the repo onto the virtual machine
+            - uses: actions/setup-python@v6
+              with:
+                 python-version: "3.13"
+            - run: pip install pandas
+            - run: python hello.py
